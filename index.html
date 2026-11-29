@@ -41,7 +41,7 @@ var show=false;
 try{show=/[?#&]kiki/i.test((location.search||'')+(location.hash||''))||isDay1()}catch(e){}
 if(!show){el.parentNode.removeChild(el);return}
 el.style.display='block';
-var TOT=3.0,FADE0=2.65;
+var TOT=4.5,FADE0=4.15;
 var W=window.innerWidth||document.documentElement.clientWidth||360,H=window.innerHeight||document.documentElement.clientHeight||640;
 var dpr=Math.min(2,window.devicePixelRatio||1);
 cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
@@ -50,20 +50,24 @@ var SPK=new Path2D('M0 -1L.2 -.2L1 0L.2 .2L0 1L-.2 .2L-1 0L-.2 -.2Z');
 function rnd(){return Math.random()}
 function clamp(v){return v<0?0:v>1?1:v}
 function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
-var STR='\u2764\uFE0F Kiki',FAM='"Avenir Next","Helvetica Neue",Arial,sans-serif';
-/* lay the words out on a hidden canvas, in the same font as the village messages */
+var STR='Kiki',FAM='"Avenir Next","Helvetica Neue",Arial,sans-serif';
+/* lay the words out on a hidden canvas, in the same font as the village messages; the heart is drawn as a true heart shape */
 var mc=document.createElement('canvas'),mx=mc.getContext('2d');
 mx.font='700 100px '+FAM;
-var w100=mx.measureText(STR).width;
-var F=Math.min(140,H*.2,(W*.8)/(w100/100));
+var tot100=110+mx.measureText(STR).width;
+var F=Math.min(70,H*.1,(W*.4)/(tot100/100));
 mx.font='700 '+F+'px '+FAM;
-var hw=mx.measureText('\u2764\uFE0F ').width,tw=mx.measureText(STR).width;
+var HW=F*.82,GAP=F*.3,hw=HW+GAP,tw=hw+mx.measureText(STR).width;
 var PAD=Math.ceil(F*.3),base=Math.round(F*1.15),CW=Math.ceil(tw)+2*PAD,CH=Math.ceil(F*1.6);
 mc.width=CW;mc.height=CH;
-mx.font='700 '+F+'px '+FAM;mx.textAlign='left';mx.textBaseline='alphabetic';mx.fillStyle='#fff';
-mx.fillText(STR,PAD,base);
+mx.font='700 '+F+'px '+FAM;mx.textAlign='left';mx.textBaseline='alphabetic';
+mx.fillStyle='#f00';
+var HP=new Path2D('M.5 .9C.5 .9 0 .6 0 .28C0 .1 .13 0 .27 0C.38 0 .46 .06 .5 .15C.54 .06 .62 0 .73 0C.87 0 1 .1 1 .28C1 .6 .5 .9 .5 .9Z');
+mx.save();mx.translate(PAD,base-HW*.9);mx.scale(HW,HW);mx.fill(HP);mx.restore();
+mx.fillStyle='#fff';
+mx.fillText(STR,PAD+hw,base);
 var data=mx.getImageData(0,0,CW,CH).data;
-var st=Math.max(2.4,F*.03),cap=950,pts,minx,maxx,miny,maxy;
+var st=Math.max(1.8,F*.03),cap=950,pts,minx,maxx,miny,maxy;
 for(;;){
   pts=[];minx=1e9;maxx=-1e9;miny=1e9;maxy=-1e9;
   for(var y=1;y<CH;y+=st)for(var x=1;x<CW;x+=st){
@@ -104,7 +108,7 @@ function edgePt(){
   return[j,p-2*W-H]
 }
 var HEART=['#ff3b5c','#ff6f8a','#ff9fb2','#ffffff'],P=[],SP=[],n=pts.length;
-var rs0=Math.max(1.1,st*.6);
+var rs0=Math.max(1,st*.6);
 for(var a=0;a<n;a++){
   var e=edgePt(),tx=pts[a][0]+OX,ty=pts[a][1]+OY,hr=pts[a][2],xf=(pts[a][0]-minx)/Math.max(1,maxx-minx);
   var col=hr?HEART[Math.floor(rnd()*HEART.length)]:(rnd()<.35?'#ffd978':'#ffffff');
