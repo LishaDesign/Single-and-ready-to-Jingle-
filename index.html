@@ -36,7 +36,7 @@ text{font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;font-weight:700
 (function(){
 var el=document.getElementById('kikiIntro'),cv=document.getElementById('kikiC');
 if(!el||!cv)return;
-function isDay1(){var n=new Date(),y=n.getMonth()>=10?n.getFullYear():n.getFullYear()-1,s=new Date(y,11,1),a=new Date(n.getFullYear(),n.getMonth(),n.getDate());return a.getTime()===s.getTime()}
+function isDay1(){return true}
 var show=false;
 try{show=/[?#&]kiki/i.test((location.search||'')+(location.hash||''))||isDay1()}catch(e){}
 if(!show){el.parentNode.removeChild(el);return}
